@@ -15,18 +15,21 @@ class Alarm:
 
 
 class SerialAlarm(Alarm):
-    """Re-sends the state every `heartbeat` seconds so the Arduino knows we're alive."""
+    """Sends a change immediately, and repeats the current state every `heartbeat` seconds
+    so the Arduino knows the laptop is still alive (it silences itself after 2 s of nothing)."""
 
     def __init__(self, port: str, baud: int, heartbeat: float):
         self.heartbeat = heartbeat
         self._last = 0.0
+        self._state: Optional[bool] = None       # nothing sent yet, so the first set() always sends
         self._ser = serial.Serial(port, baud, timeout=0.1)
         time.sleep(2)  # the Arduino resets when the port opens
 
     def set(self, on: bool):
         now = time.time()
-        if now - self._last >= self.heartbeat:
+        if on != self._state or now - self._last >= self.heartbeat:
             self._ser.write(b"1" if on else b"0")
+            self._state = on
             self._last = now
 
     def close(self):

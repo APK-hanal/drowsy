@@ -1,0 +1,27 @@
+{
+  "args": {
+    "data": "/home/apil/Desktop/drowsy/data",
+    "suspects": "/home/apil/Desktop/drowsy/train/suspects.csv",
+    "out": "/home/apil/Desktop/drowsy/train/runs",
+    "sanity": false,
+    "demo": true,
+    "loo": false,
+    "val": [],
+    "test": [],
+    "epochs": 15,
+    "patience": 6,
+    "batch": 64,
+    "lr": 0.001,
+    "seed": 0
+  },
+  "device": "cpu",
+  "torch": "2.15.0+cu132",
+  "mode": "demo",
+  "best_epoch": 15,
+  "seed": 0,
+  "people": {
+    "train": [
+      "apil"
+    ]
+  }
+}
